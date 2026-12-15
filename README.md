@@ -1,6 +1,8 @@
 # BAOnly 同人展查询 · Hermes Agent 插件 v0.2.2
 
-[English](#english) · [配置](#配置) · [输出检查](#输出检查)
+[English](#english) · [配置](#配置) · [输出检查](#输出检查) · [许可证](LICENSE) · [来源与变更](NOTICE.md)
+
+本项目将 [VanillaNahida/astrbot_plugin_baonly](https://github.com/VanillaNahida/astrbot_plugin_baonly) 移植到 Hermes Agent。原作者和所用版本见 [NOTICE.md](NOTICE.md)。
 
 输入 `/bao 深圳市` 查看近期展会，再用 `/baonly detail <ID>` 查询场馆、票档和购票信息。将 `<ID>` 换成列表中的活动 ID。直接指令不调用模型。自然语言查询使用两个只读工具。此版本提供文字和链接，不含截图或变更推送。
 
@@ -9,8 +11,8 @@
 ## 安装与升级
 
 1. 向 BAOnly 申请接口密钥，将运行 Hermes 网关的公网出口 IP 加入白名单。在对应配置的 `.env` 文件中设置 `BAONLY_API_KEY=你的密钥`。勿在聊天、源码或版本库中填写真实密钥。
-2. 将压缩包里的 `baonly` 目录放到当前 Hermes 配置的 `plugins` 目录下，确认结构为 `plugins/baonly/plugin.yaml`。升级时先备份旧目录，在原位置换用新版目录。原有密钥、配置和工具名沿用。
-3. 合并下方设置，先将 `source_url` 换成可公开下载当前运行版本完整源码的地址。运行 `hermes plugins enable baonly`，按部署方式重启对应网关，通过 `hermes plugins list` 查看加载状态。插件依赖 `httpx`，版本范围见清单。
+2. [下载仓库源码](https://github.com/cloudris/baonly-plugin-hermes/archive/refs/heads/main.zip)并解压，将直接包含 `plugin.yaml` 的目录命名为 `baonly`，放到当前 Hermes 配置的 `plugins` 目录下。确认结构为 `plugins/baonly/plugin.yaml`。升级时先备份旧目录，在原位置换用新版目录。原有密钥、配置和工具名沿用。
+3. 按需合并下方设置，确认 `source_url` 指向当前运行版本的完整源码。运行 `hermes plugins enable baonly`，按部署方式重启对应网关，通过 `hermes plugins list` 查看加载状态。插件依赖 `httpx`，版本范围见清单。
 4. 在群聊和私聊分别发送 `/baonly help` 核对链接显示，再用 `/baonly query 即将举办 深圳市` 验证接口访问。若聊天平台限制了工具集，按需为该平台启用 `baonly` 工具集。
 
 ## 配置
@@ -24,7 +26,7 @@ plugins:
       settings:
         main_command: baonly
         shortcut_command: bao
-        source_url: "https://github.com/OWNER/REPOSITORY"
+        source_url: "https://github.com/cloudris/baonly-plugin-hermes"
         show_links_in_groups: false
         show_links_in_private: true
         footer_group: "数据来源：www.baonly.cn"
@@ -38,7 +40,7 @@ plugins:
 | --- | --- |
 | `main_command` | 主指令名。改成 `expo` 后用 `/expo detail <ID>`，帮助和提示同步更新。 |
 | `shortcut_command` | 快捷指令名。改成 `ex` 后用 `/ex 深圳市`。 |
-| `source_url` | 私聊帮助中显示的完整源码地址，支持 HTTP 和 HTTPS。请替换 GitHub 占位地址。 |
+| `source_url` | 允许链接时在帮助中显示的源码地址，默认指向本仓库。修改插件后请指向修改版的完整源码。 |
 | `show_links_in_groups` | 群聊、频道、讨论串的链接开关，默认关闭。 |
 | `show_links_in_private` | 私聊的链接开关，默认开启。 |
 | `footer_group` | 群聊、频道、讨论串及未知聊天类型的署名，默认“数据来源：www.baonly.cn”。 |
@@ -116,21 +118,21 @@ def check(*, text, chat_type, kind):
 
 ## 源码和测试
 
-按 [AGPL 第 13 条](https://opensource.org/license/agpl-3.0) 向远程用户提供运行版本的对应源码。占位地址无法提供源码。上线前请确认所有用户都能免费获取完整源码，并为无法私聊的用户另设可访问的获取途径。许可与变更记录见包内 `LICENSE` 和 `NOTICE.md`。
+按 [AGPL 第 13 条](LICENSE#L540) 向远程用户提供运行版本的对应源码。默认的 `source_url` 指向[本仓库](https://github.com/cloudris/baonly-plugin-hermes)。若固定在某次提交，可使用该提交的永久链接。若自行修改，请将其改为包含这些修改的公开源码地址。上线前请确认所有用户都能免费获取完整源码，并为无法私聊的用户另设可访问的获取途径。许可与变更记录见 [LICENSE](LICENSE) 和 [NOTICE.md](NOTICE.md)。
 
 在插件目录使用 Python 3.11 或更高版本和 `httpx` 运行 `python -m unittest discover -s tests -v`。测试使用模拟接口，无需真实密钥或聊天账号。参考 [Hermes 插件指南](https://hermesagent.com/docs/developer-guide/plugins)。
 
 ## English
 
-BAOnly for Hermes Agent 0.2.2 looks up Blue Archive fan conventions, venues, ticket tiers and event changes. It supports text commands and two read-only tools. It does not include screenshots or change notifications.
+BAOnly for Hermes Agent 0.2.2 is a port of [VanillaNahida/astrbot_plugin_baonly](https://github.com/VanillaNahida/astrbot_plugin_baonly). It looks up Blue Archive fan conventions, venues, ticket tiers and event changes through text commands and two read-only tools. It does not include screenshots or change notifications.
 
 Both tool descriptions include **BAO, BA Only, 蔚蓝档案 ONLY, 碧蓝档案 ONLY, and 蔚蓝档案同人展** to help the model recognize natural-language requests. These names do not register additional slash commands.
 
 ### Install or upgrade
 
 1. Request an API key from BAOnly and have the gateway's public outbound IP allowlisted. Set `BAONLY_API_KEY` privately in the active Hermes profile's `.env` file. Keep your key out of chat and version control.
-2. Extract the `baonly` folder into that profile's `plugins` directory. Check that `plugins/baonly/plugin.yaml` exists. When upgrading, back up the old folder and replace it with the new one. Keep the existing API key and settings. The manifest declares the supported `httpx` versions.
-3. Merge the settings below into the active profile's `config.yaml`. Replace the placeholder with a public link to the complete source for the version you actually deploy. Run `hermes plugins enable baonly` and restart the gateway. Check `hermes plugins list`. If your platform restricts toolsets, enable the `baonly` toolset for natural-language queries.
+2. [Download the source](https://github.com/cloudris/baonly-plugin-hermes/archive/refs/heads/main.zip) and extract it. Rename the folder containing `plugin.yaml` to `baonly` and place it in that profile's `plugins` directory. Check that `plugins/baonly/plugin.yaml` exists. When upgrading, back up the old folder and replace it with the new one. Keep the existing API key and settings. The manifest declares the supported `httpx` versions.
+3. Merge the settings you need into the active profile's `config.yaml`. Check that `source_url` points to the complete source for the version you deploy. Run `hermes plugins enable baonly` and restart the gateway. Check `hermes plugins list`. If your platform restricts toolsets, enable the `baonly` toolset for natural-language queries.
 4. Try `/baonly help` in a group and a private chat, then `/baonly query upcoming 深圳市` to verify API access. For HTTP 401 or 403, check the key and outbound IP. Wait before retrying a rate-limited request.
 
 ### Settings
@@ -142,7 +144,7 @@ plugins:
       settings:
         main_command: baonly
         shortcut_command: bao
-        source_url: "https://github.com/OWNER/REPOSITORY"
+        source_url: "https://github.com/cloudris/baonly-plugin-hermes"
         show_links_in_groups: false
         show_links_in_private: true
         footer_group: "数据来源：www.baonly.cn"
@@ -227,6 +229,6 @@ The example rejects empty output. Replace it with your policy. All discovered pr
 
 ### Source and tests
 
-Before serving remote users, replace the GitHub placeholder and verify that all users can obtain the corresponding source for the running version at no charge, including users who cannot start a private chat. See [AGPL section 13](https://opensource.org/license/agpl-3.0), `LICENSE` and `NOTICE.md`.
+The default `source_url` points to [this repository](https://github.com/cloudris/baonly-plugin-hermes). Use a commit permalink for a pinned deployment. If you modify the plugin, link to the complete source including your changes. Verify that all remote users can obtain the corresponding source for the running version at no charge, including users who cannot start a private chat. See [AGPL section 13](LICENSE#L540) and [NOTICE.md](NOTICE.md).
 
 Run `python -m unittest discover -s tests -v` from the extracted plugin directory with Python 3.11+ and `httpx`. Tests use synthetic data without a live API key or chat account. See the [Hermes developer guide](https://hermesagent.com/docs/developer-guide/plugins).

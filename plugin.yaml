@@ -21,8 +21,8 @@ config_schema:
     description: 快捷查询指令名称，须与主指令不同。
   source_url:
     type: str
-    default: "https://github.com/OWNER/REPOSITORY"
-    description: 本次部署所用完整源码的公开地址。上线前请替换占位地址。
+    default: "https://github.com/cloudris/baonly-plugin-hermes"
+    description: 本次部署所用完整源码的公开地址。修改插件后，请指向发布修改版源码的地址。
   show_links_in_groups:
     type: bool
     default: false

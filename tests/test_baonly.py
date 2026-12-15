@@ -1,5 +1,6 @@
 """离线功能测试。从插件目录运行 python -m unittest discover -s tests -v。"""
 import asyncio
+import importlib.util
 import json
 import os
 import socket
@@ -11,8 +12,11 @@ from unittest.mock import patch
 
 import httpx
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-import baonly
+# 直接加载当前源码，兼容仓库名、下载目录名与实际安装目录名不同的情况。
+spec = importlib.util.spec_from_file_location("baonly", Path(__file__).resolve().parents[1] / "__init__.py")
+baonly = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = baonly
+spec.loader.exec_module(baonly)
 from baonly import output_check, Plugin
 from baonly.modules.api import ApiError, BaonlyClient, EventQuery
 from baonly.sanitize import FOOTER
@@ -373,6 +377,15 @@ class PluginTest(unittest.IsolatedAsyncioTestCase):
         shared = {"chat_type": "dm", "shared_session": True}
         self.assertNotIn("https:", await baonly.command("detail evt_42", source=shared))
 
+    async def test_public_source_url_and_legacy_settings(self):
+        repo = "https://github.com/cloudris/baonly-plugin-hermes"
+        for settings in ({}, {"source_url": "https://github.com/OWNER/REPOSITORY"}):
+            plugin = Plugin(Context(**settings))
+            text = await plugin.command("help", source=DM)
+            self.assertIn("插件源码：" + repo, text)
+            self.assertNotIn("占位", text)
+            self.assertNotIn("https:", await plugin.command("help", source=GROUP))
+
     async def test_configured_names_and_help(self):
         ctx = Context(main_command="/展会", shortcut_command="查展", source_url="https://example.org/source")
         baonly.register(ctx)
@@ -386,7 +399,7 @@ class PluginTest(unittest.IsolatedAsyncioTestCase):
         group_help = await main("help", source=GROUP)
         self.assertIn("私聊发送 /展会 help", group_help)
         self.assertNotIn("https:", group_help)
-        self.assertIn("github.com/OWNER/REPOSITORY", await baonly.command("help", source=DM))
+        self.assertNotIn("github.com", private_help)
         for text in (private_help, group_help, await main("detail", source=GROUP),
                      await main("detail evt_42", source=GROUP), await ctx.commands["查展"]("", source=GROUP),
                      await main("query 上海市", source=GROUP),

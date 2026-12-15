@@ -31,3 +31,9 @@ This release adds optional provider enforcement and IPv4-only connections. Both 
 Upstream copyright notice from the original license file
 
     Copyright (C) 2022-2099 AstrBot Plugin Authors
+
+## Repository publication · 2026-12-14
+
+帮助中的默认源码地址指向公开仓库。旧版示例中的占位地址会自动使用新默认值，已自定义的源码地址继续生效。测试可直接从仓库根目录运行。
+
+The help text links to the public repository by default. The earlier example placeholder now resolves to that same address. Custom source links are preserved. Tests can run directly from the repository root.

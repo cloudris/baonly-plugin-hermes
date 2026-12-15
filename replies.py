@@ -3,7 +3,6 @@ from __future__ import annotations
 
 from .modules.api.client import is_event_id
 from .modules.api.mapping import MARKER_LABELS
-from .settings import PLACEHOLDER
 from .utils.text import yuan
 
 STATUS = {"upcoming": "即将举办", "ongoing": "进行中", "past": "已结束", "all": "全部"}
@@ -33,8 +32,7 @@ def help_reply(cfg, scope):
         "也可用“查询”“详情”“帮助”代替对应的英文子指令。日期按北京时间显示。",
     ]
     if cfg.links(scope):
-        label = "插件源码（占位地址，待配置）" if cfg.source_url == PLACEHOLDER else "插件源码"
-        lines.append(f"{label}：{cfg.source_url}")
+        lines.append(f"插件源码：{cfg.source_url}")
     elif scope != "private" and cfg.show_links_in_private:
         lines.append(f"插件源码：请私聊发送 /{main} help 获取源码地址")
     else:

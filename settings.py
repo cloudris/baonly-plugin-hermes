@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 from .sanitize import FOOTER, web_url
 
-PLACEHOLDER = "https://github.com/OWNER/REPOSITORY"
+DEFAULT_SOURCE_URL = "https://github.com/cloudris/baonly-plugin-hermes"
 
 
 def _command(value):
@@ -37,7 +37,7 @@ def _footer(value, key):
 class Settings:
     main_command: str = "baonly"
     shortcut_command: str = "bao"
-    source_url: str = PLACEHOLDER
+    source_url: str = DEFAULT_SOURCE_URL
     show_links_in_groups: bool = False
     show_links_in_private: bool = True
     output_check_timeout: float = 3.0
@@ -55,7 +55,10 @@ class Settings:
         short = _command(get("shortcut_command", cls.shortcut_command))
         if main.replace("_", "-") == short.replace("_", "-"):
             raise ValueError("主指令与快捷指令不能重名。")
-        url = web_url(get("source_url", PLACEHOLDER))
+        url = web_url(get("source_url", cls.source_url))
+        # 兼容直接复制了旧版示例配置的部署。
+        if url == "https://github.com/OWNER/REPOSITORY":
+            url = cls.source_url
         if not url:
             raise ValueError("源码地址须为不含登录信息的完整 HTTP 或 HTTPS 地址。")
         seconds = get("output_check_timeout", cls.output_check_timeout)
