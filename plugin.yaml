@@ -1,0 +1,53 @@
+name: baonly
+version: "0.2.2"
+description: "查询蔚蓝档案同人展的时间、场馆、票价和购票信息。"
+kind: standalone
+license: AGPL-3.0-only
+requires_env:
+  - BAONLY_API_KEY
+python_dependencies:
+  - "httpx>=0.27,<1"
+provides_tools:
+  - baonly_query_events
+  - baonly_event_detail
+config_schema:
+  main_command:
+    type: str
+    default: baonly
+    description: 主指令名称，无需填写开头的斜杠。
+  shortcut_command:
+    type: str
+    default: bao
+    description: 快捷查询指令名称，须与主指令不同。
+  source_url:
+    type: str
+    default: "https://github.com/OWNER/REPOSITORY"
+    description: 本次部署所用完整源码的公开地址。上线前请替换占位地址。
+  show_links_in_groups:
+    type: bool
+    default: false
+    description: 在群聊、频道和讨论串中显示活动、购票和源码链接。
+  show_links_in_private:
+    type: bool
+    default: true
+    description: 在私聊中显示活动、购票和源码链接。
+  footer_group:
+    type: str
+    default: "数据来源：www.baonly.cn"
+    description: 群聊、频道、讨论串及未知聊天类型的署名。平台会拦截域名时可改为“数据来源：BAOnly”。
+  footer_private:
+    type: str
+    default: "数据来源：www.baonly.cn"
+    description: 私聊回复末尾的署名。
+  require_output_check:
+    type: bool
+    default: false
+    description: 启用后，未发现任何输出检查提供者时拒绝发送。已部署输出检查的环境建议开启。
+  force_ipv4:
+    type: bool
+    default: false
+    description: 仅通过 IPv4 连接 BAOnly 查询站。白名单只登记了 IPv4 时请开启。
+  output_check_timeout:
+    type: float
+    default: 3.0
+    description: 发现和执行全部输出检查的总时限，单位为秒，须大于零。
